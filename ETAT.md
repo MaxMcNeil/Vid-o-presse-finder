@@ -1,6 +1,6 @@
 # État du système
 
-_Mis à jour le 30/11/2026 à 07:10 (heure italienne), automatiquement après chaque recherche, Diagnostic ou passage du téléphone._
+_Mis à jour le 01/12/2026 à 22:53 (heure italienne), automatiquement après chaque recherche, Diagnostic ou passage du téléphone._
 
 ## En bref
 
