@@ -292,7 +292,7 @@ class GeminiClient:
             if r.status_code == 400 and "mediaresolution" in low:
                 self._no_res = True
                 continue
-            if r.status_code in (400, 404) and "model" in low and re.search(
+            if r.status_code == 410 or r.status_code in (400, 404) and "model" in low and re.search(
                     r"no longer available|not found|is not supported|deprecated|does not exist", low):
                 log.warning("Gemini : %s inaccessible avec la clé …%s, on passe à un autre modèle", m, key[-4:])
                 self._bad.add((key, m))
@@ -435,7 +435,7 @@ class OpenAICompatClient:
                     continue
             last = f"HTTP {r.status_code}: {r.text[:300]}"
             low = r.text.lower()
-            if r.status_code in (400, 404) and "model" in low and re.search(r"does not exist|decommission|not found|no access|deprecated|not supported|terms acceptance", low):
+            if r.status_code == 410 or r.status_code in (400, 404) and "model" in low and re.search(r"does not exist|decommission|not found|no access|deprecated|not supported|terms acceptance", low):
                 log.warning("Modèle de secours %s refusé, on change de modèle", self.model)
                 self._bad.add(self.model)
                 if not self._discovered:
