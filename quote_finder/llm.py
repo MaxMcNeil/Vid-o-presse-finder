@@ -20,7 +20,13 @@ PROVIDERS = {
     "groq": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile"),
     "cerebras": ("https://api.cerebras.ai/v1", "llama-3.3-70b"),
     "openrouter": ("https://openrouter.ai/api/v1", "meta-llama/llama-3.3-70b-instruct:free"),
+    # gratuits sans carte : Mistral (offre « Experiment ») et Cohere (clé « Trial », ~1000 appels / mois)
+    "mistral": ("https://api.mistral.ai/v1", "mistral-large-latest"),
+    "cohere": ("https://api.cohere.ai/compatibility/v1", "command-a-plus-05-2026"),
 }
+# GRANDS modèles seulement chez ces deux-là (jamais de découverte automatique : elle ajouterait de petits modèles)
+MODELES_FIXES = {"mistral": ["mistral-large-latest", "mistral-medium-latest"],
+                 "cohere": ["command-a-plus-05-2026", "command-a-03-2025"]}
 
 
 _KEY_OK: dict = {}
@@ -539,7 +545,7 @@ class LLMRouter:
             prov = guess_provider(k) or (legacy if legacy in PROVIDERS else "")
             if prov:
                 by_prov.setdefault(prov, []).append(k)
-        for prov in ("groq", "cerebras", "openrouter"):
+        for prov in ("groq", "mistral", "cerebras", "cohere", "openrouter"):
             keys = list(dict.fromkeys(keys_from_env(prov.upper()) + by_prov.get(prov, [])))
             if not keys:
                 continue
@@ -549,6 +555,8 @@ class LLMRouter:
                 model = os.environ.get("FALLBACK_LLM_MODEL") or model
             c = OpenAICompatClient(KeyPool(prov, keys, min_interval=2.5, persist=True), base, model)
             c.name = prov
+            if prov in MODELES_FIXES:
+                c.models, c._discovered = list(MODELES_FIXES[prov]), True
             fbs.append(c)
         if legacy and legacy not in PROVIDERS and keys_from_env("FALLBACK_LLM") and os.environ.get("FALLBACK_LLM_BASE_URL"):
             c = OpenAICompatClient(KeyPool("fallback", keys_from_env("FALLBACK_LLM"), 2.5, persist=True),
