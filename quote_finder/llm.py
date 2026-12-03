@@ -23,13 +23,21 @@ PROVIDERS = {
     # gratuits sans carte : Mistral (offre « Experiment ») et Cohere (clé « Trial », ~1000 appels / mois)
     "mistral": ("https://api.mistral.ai/v1", "mistral-large-latest"),
     "cohere": ("https://api.cohere.ai/compatibility/v1", "command-a-plus-05-2026"),
+    # OVHcloud AI Endpoints : SANS COMPTE (2 requêtes / min par modèle) → roue de secours ; clé facultative OVH_AI_TOKEN
+    "ovh": ("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "gpt-oss-120b"),
 }
 # GRANDS modèles seulement chez ces deux-là (jamais de découverte automatique : elle ajouterait de petits modèles)
 MODELES_FIXES = {"mistral": ["mistral-large-latest", "mistral-medium-latest"],
-                 "cohere": ["command-a-plus-05-2026", "command-a-03-2025"]}
+                 "cohere": ["command-a-plus-05-2026", "command-a-03-2025"],
+                 "ovh": ["gpt-oss-120b", "Qwen3.5-397B-A17B", "Meta-Llama-3_3-70B-Instruct"]}
 
 
 _KEY_OK: dict = {}
+ANONYME = "anonyme"          # OVHcloud utilisable SANS compte : pas d'en-tête d'autorisation
+
+
+def _auth(key: str) -> dict:
+    return {} if not key or key == ANONYME else {"Authorization": f"Bearer {key}"}
 
 
 def key_ok(key: str, base: str = "", http=None) -> bool:
@@ -45,7 +53,7 @@ def key_ok(key: str, base: str = "", http=None) -> bool:
                           headers={"x-goog-api-key": key}, timeout=20)
             else:
                 url = f"{base}/key" if "openrouter" in base else f"{base}/models"
-                r = s.get(url, headers={"Authorization": f"Bearer {key}"}, timeout=20)
+                r = s.get(url, headers=_auth(key), timeout=20)
             _KEY_OK[k] = r.status_code not in (400, 401, 403)
         except Exception:  # noqa: BLE001
             _KEY_OK[k] = True
@@ -369,7 +377,7 @@ class OpenAICompatClient:
     def _discover(self, key: str) -> None:
         self._discovered = True
         try:
-            r = self.http.get(f"{self.base}/models", headers={"Authorization": f"Bearer {key}"}, timeout=30)
+            r = self.http.get(f"{self.base}/models", headers=_auth(key), timeout=30)
             items = r.json().get("data", [])
         except (requests.RequestException, ValueError, AttributeError):
             return
@@ -406,7 +414,7 @@ class OpenAICompatClient:
                 body["response_format"] = {"type": "json_object"}
             try:
                 r = self.http.post(f"{self.base}/chat/completions", json=body, timeout=max(10.0, min(self.timeout, lim - time.time())),
-                                   headers={"Authorization": f"Bearer {key}"})
+                                   headers=_auth(key))
             except requests.RequestException as e:
                 last = str(e)
                 time.sleep(2)
@@ -423,7 +431,7 @@ class OpenAICompatClient:
                         b2 = dict(body, messages=body["messages"] + [{"role": "assistant", "content": txt}, {"role": "user", "content": SUITE}])
                         b2.pop("response_format", None)
                         try:
-                            r2 = self.http.post(f"{self.base}/chat/completions", json=b2, headers={"Authorization": f"Bearer {key}"},
+                            r2 = self.http.post(f"{self.base}/chat/completions", json=b2, headers=_auth(key),
                                                 timeout=max(10.0, min(self.timeout, lim - time.time())))
                             ch = r2.json()["choices"][0] if r2.status_code == 200 else {}
                         except (requests.RequestException, KeyError, IndexError, ValueError):
@@ -545,15 +553,17 @@ class LLMRouter:
             prov = guess_provider(k) or (legacy if legacy in PROVIDERS else "")
             if prov:
                 by_prov.setdefault(prov, []).append(k)
-        for prov in ("groq", "mistral", "cerebras", "cohere", "openrouter"):
+        for prov in ("groq", "mistral", "cerebras", "cohere", "openrouter", "ovh"):
             keys = list(dict.fromkeys(keys_from_env(prov.upper()) + by_prov.get(prov, [])))
+            if prov == "ovh" and not keys and os.environ.get("OVH_DESACTIVE") != "1":
+                keys = [ANONYME]
             if not keys:
                 continue
             base, model = PROVIDERS[prov]
             if prov == legacy:
                 base = os.environ.get("FALLBACK_LLM_BASE_URL") or base
                 model = os.environ.get("FALLBACK_LLM_MODEL") or model
-            c = OpenAICompatClient(KeyPool(prov, keys, min_interval=2.5, persist=True), base, model)
+            c = OpenAICompatClient(KeyPool(prov, keys, min_interval=31.0 if keys == [ANONYME] else 2.5, persist=keys != [ANONYME]), base, model)
             c.name = prov
             if prov in MODELES_FIXES:
                 c.models, c._discovered = list(MODELES_FIXES[prov]), True
