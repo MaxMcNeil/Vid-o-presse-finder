@@ -129,6 +129,30 @@ def find_real_url(a, llm) -> str:
     return ""
 
 
+def find_real_url_free(a) -> str:
+    """SANS quota : le même titre cherché dans Bing Actualités (liens directs). Gardé seulement si c'est le MÊME média
+    et que le titre correspond (au moins la moitié des mots marquants)."""
+    from .sources.news import bing_news
+    from .util import normalize
+    titre = re.sub(r"\s+-\s+[^-]{2,60}$", "", a.title or "").strip()      # « Titre - Le Monde » → « Titre »
+    if len(titre) < 15:
+        return ""
+    mots = [w for w in normalize(titre).split() if len(w) >= 5][:10]
+    for lang in ("fr", "en"):
+        try:
+            res = bing_news(titre, 10, lang)
+        except Exception:  # noqa: BLE001
+            res = []
+        for c in res:
+            dom = domain_of(c.url) if c.url else ""
+            if not dom or not _same_site(dom, a):
+                continue
+            t = normalize(c.title or "")
+            if mots and sum(w in t for w in mots) >= max(2, len(mots) // 2):
+                return c.url
+    return ""
+
+
 def title_matches(title: str, text: str) -> bool:
     """Le texte lu est-il bien celui de l'article ? (au moins la moitié des mots marquants du titre s'y trouvent)"""
     from .util import normalize
@@ -167,6 +191,14 @@ def read(a, llm=None, subject: str = "", gemini_budget: list[int] | None = None,
                     a.url, a.domain, url, google, found_by_search = real, domain_of(real) or a.domain, real, False, True
             except Exception as e:  # noqa: BLE001
                 log.info("recherche du vrai lien : %s", str(e)[:100])
+    if google:   # recherche Google de Gemini sans quota (ou rien trouvé) : même titre dans Bing Actualités, gratuit
+        try:
+            real = find_real_url_free(a)
+            if real:
+                log.info("lien Google Actualités retrouvé (Bing, sans quota) : %s", real[:90])
+                a.url, a.domain, url, google, found_by_search = real, domain_of(real) or a.domain, real, False, True
+        except Exception as e:  # noqa: BLE001
+            log.info("recherche gratuite du vrai lien : %s", str(e)[:100])
     if not google:
         for name, fn in (("direct", direct), ("archive.org", wayback)):
             try:

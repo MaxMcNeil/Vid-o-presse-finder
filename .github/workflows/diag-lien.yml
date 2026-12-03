@@ -1,0 +1,26 @@
+name: diag-lien (essai, jamais sur main)
+on:
+  push:
+    branches: [lien-sans-quota]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - run: |
+          python3 - <<'PY'
+          from quote_finder.sources import news
+          from quote_finder import article_text as A
+          for q, l in [("Sarkozy prison", "fr"), ("Saudi Arabia unemployment", "en")]:
+              items = [a for a in news.google_news(q, 6, l) if "news.google.com" in a.url][:4]
+              ok = 0
+              for a in items:
+                  u = A.find_real_url_free(a)
+                  ok += bool(u)
+                  print("RESULTAT", a.source[:20], "|", a.title[:50], "→", u[:80] or "—")
+              print("RESULTAT bilan", q, ok, "/", len(items))
+          PY
