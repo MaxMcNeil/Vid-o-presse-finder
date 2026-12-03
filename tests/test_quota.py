@@ -94,6 +94,7 @@ def test_gemma_without_json_mode_is_handled(st):
 
 
 def test_router_chain_gemini_then_groq_then_cerebras(st, monkeypatch):
+    monkeypatch.setenv("OVH_DESACTIVE", "1")   # OVHcloud sans compte ajouté sinon en dernier relais
     from quote_finder import llm as L
     monkeypatch.setenv("GROQ_API_KEYS", "q1")
     monkeypatch.setenv("CEREBRAS_API_KEYS", "c1")
@@ -135,6 +136,7 @@ def test_next_reset_is_pacific_midnight():
 
 
 def test_groq_key_in_old_secret_is_recognised_without_variable(st, monkeypatch):
+    monkeypatch.setenv("OVH_DESACTIVE", "1")
     from quote_finder import llm as L
     for v in ("FALLBACK_LLM_PROVIDER", "GROQ_API_KEYS", "CEREBRAS_API_KEYS", "OPENROUTER_API_KEYS"):
         monkeypatch.delenv(v, raising=False)
