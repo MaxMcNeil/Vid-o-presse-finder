@@ -555,7 +555,8 @@ class LLMRouter:
             prov = guess_provider(k) or (legacy if legacy in PROVIDERS else "")
             if prov:
                 by_prov.setdefault(prov, []).append(k)
-        for prov in ("groq", "mistral", "cerebras", "cohere", "openrouter", "ovh"):
+        # Cohere retiré : ici tout est en JSON, où Command A part en boucle (vu le 04/12)
+        for prov in ("groq", "mistral", "cerebras", "openrouter", "ovh"):
             keys = list(dict.fromkeys(keys_from_env(prov.upper()) + by_prov.get(prov, [])))
             if prov == "ovh" and not keys and os.environ.get("OVH_DESACTIVE") != "1":
                 keys = [ANONYME]
