@@ -23,12 +23,15 @@ PROVIDERS = {
     # gratuits sans carte : Mistral (offre « Experiment ») et Cohere (clé « Trial », ~1000 appels / mois)
     "mistral": ("https://api.mistral.ai/v1", "mistral-large-latest"),
     "cohere": ("https://api.cohere.ai/compatibility/v1", "command-a-plus-05-2026"),
+    # Ollama Cloud : inscription gratuite, limites par semaine, 1 requête à la fois
+    "ollama": ("https://ollama.com/v1", "deepseek-v4-pro"),
     # OVHcloud AI Endpoints : SANS COMPTE (2 requêtes / min par modèle) → roue de secours ; clé facultative OVH_AI_TOKEN
     "ovh": ("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "gpt-oss-120b"),
 }
 # GRANDS modèles seulement chez ces deux-là (jamais de découverte automatique : elle ajouterait de petits modèles)
 MODELES_FIXES = {"mistral": ["mistral-large-latest", "mistral-medium-latest"],
                  "cohere": ["command-a-plus-05-2026", "command-a-03-2025"],
+                 "ollama": ["deepseek-v4-pro", "kimi-k3.1-pro", "gpt-oss:120b", "mistral-large-4"],
                  "ovh": ["gpt-oss-120b", "Qwen3.5-397B-A17B", "Meta-Llama-3_3-70B-Instruct"]}
 
 
@@ -553,7 +556,7 @@ class LLMRouter:
             prov = guess_provider(k) or (legacy if legacy in PROVIDERS else "")
             if prov:
                 by_prov.setdefault(prov, []).append(k)
-        for prov in ("groq", "mistral", "cerebras", "cohere", "openrouter", "ovh"):
+        for prov in ("groq", "mistral", "cerebras", "cohere", "ollama", "openrouter", "ovh"):
             keys = list(dict.fromkeys(keys_from_env(prov.upper()) + by_prov.get(prov, [])))
             if prov == "ovh" and not keys and os.environ.get("OVH_DESACTIVE") != "1":
                 keys = [ANONYME]

@@ -21,6 +21,7 @@ jobs:
       CEREBRAS_API_KEYS: ${{ secrets.CEREBRAS_API_KEYS }}
       MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
       COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+      OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
       OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
       QF_QUOTA_FILE: state/quota.json
       GUARDIAN_API_KEYS: ${{ secrets.GUARDIAN_API_KEYS }}
