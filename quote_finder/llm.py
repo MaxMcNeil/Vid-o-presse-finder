@@ -9,6 +9,8 @@ import time
 import requests
 
 from . import cache
+from . import cout_ia
+cout_ia.installer()      # jetons et coût de chaque run (résumé du run + artifact « cout-ia »)
 from .keys import KeyPool, keys_from_env, shared_keys
 from .util import parse_json_loose
 

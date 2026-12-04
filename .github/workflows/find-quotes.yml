@@ -66,6 +66,8 @@ jobs:
     outputs:
       matrix: ${{ steps.p.outputs.matrix }}
       lot: ${{ steps.p.outputs.lot }}
+    env:
+      COUT_IA_JSON: /tmp/cout-ia.json
     steps:
       - uses: actions/checkout@v5
       - id: p
@@ -82,6 +84,15 @@ jobs:
           fi
           echo "matrix=$m" >> "$GITHUB_OUTPUT"
           echo "lot=$(TZ=Europe/Rome date +%Y-%m-%d_%H%M)_n${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"   # heure italienne
+      - name: Garder le coût IA du run (tableau de bord YouTube → coûts vs revenus)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: cout-ia-${{ github.job }}-${{ strategy.job-index }}
+          path: /tmp/cout-ia.json
+          if-no-files-found: ignore
+          retention-days: 90
 
   search:
     needs: prepare
@@ -94,6 +105,7 @@ jobs:
         s: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     name: "${{ matrix.s.target }} — ${{ matrix.s.claim }}"
     env:
+      COUT_IA_JSON: /tmp/cout-ia.json
       YOUTUBE_API_KEYS: ${{ secrets.YOUTUBE_API_KEYS }}
       YOUTUBE_API_KEYS_PLUS: ${{ secrets.YOUTUBE_API_KEYS_PLUS }}
       GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
@@ -185,6 +197,15 @@ jobs:
           path: state/quota.json
           if-no-files-found: ignore
           retention-days: 3
+      - name: Garder le coût IA du run (tableau de bord YouTube → coûts vs revenus)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: cout-ia-${{ github.job }}-${{ strategy.job-index }}
+          path: /tmp/cout-ia.json
+          if-no-files-found: ignore
+          retention-days: 90
 
   publish:
     needs: [prepare, search]
@@ -222,6 +243,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
+      COUT_IA_JSON: /tmp/cout-ia.json
       LOT: ${{ needs.prepare.outputs.lot }}
       YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}
     steps:
@@ -243,3 +265,12 @@ jobs:
           path: clips/${{ needs.prepare.outputs.lot }}
           if-no-files-found: warn
           retention-days: 14
+      - name: Garder le coût IA du run (tableau de bord YouTube → coûts vs revenus)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: cout-ia-${{ github.job }}
+          path: /tmp/cout-ia.json
+          if-no-files-found: ignore
+          retention-days: 90
