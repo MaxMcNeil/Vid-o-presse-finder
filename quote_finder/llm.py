@@ -83,6 +83,10 @@ class QuotaExhausted(LLMError):
     pass
 
 
+def mode_payant() -> bool:
+    return bool(os.environ.get("GEMINI_PAYANTE", "").strip()) and os.environ.get("IA_MODE", "").strip().lower() != "gratuit"
+
+
 DEFAULT_MODELS = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3-flash", "gemini-2.5-flash"]
 
 
@@ -328,6 +332,7 @@ class GeminiClient:
             if r.status_code in (401, 403):
                 if ("api key" in low or "api_key" in low or r.status_code == 401) and not key_ok(key, http=self.http):
                     self.pool.exhaust(key, "clé refusée par Google (vérifiée : invalide ou révoquée)")
+                    self.pool.refusee = True
                 else:
                     log.warning("Gemini : %s refusé à la clé %s (HTTP %s) — la clé est valide : autre modèle",
                                 m, self.pool.label(key), r.status_code)
@@ -537,13 +542,26 @@ class LLMRouter:
     def fallback(self):
         return self.fallbacks[0] if self.fallbacks else None
 
+    payant = False
+
     @classmethod
-    def from_env(cls) -> "LLMRouter":
+    def from_env(cls, gratuit: bool = False) -> "LLMRouter":
         """Ordre : Gemini (5 clés × tous les modèles flash, flash-lite puis Gemma) → Groq → Cerebras → OpenRouter.
         Chaque relais a ses propres clés : GROQ_API_KEYS, CEREBRAS_API_KEYS, OPENROUTER_API_KEYS
         (ou l'ancien couple FALLBACK_LLM_KEYS + FALLBACK_LLM_PROVIDER)."""
-        g = keys_from_env("GEMINI")
         forced = os.environ.get("GEMINI_MODEL")
+        # MODE CLÉ PAYANTE : secret GEMINI_PAYANTE présent → cette seule clé Gemini (facturée), AUCUN relais gratuit.
+        # Les clés gratuites restent configurées : pour y revenir, supprimer GEMINI_PAYANTE ou mettre IA_MODE = gratuit.
+        # Si Google refuse la clé payante (facturation coupée…), le run repasse tout seul sur le gratuit (voir _payante()).
+        if not gratuit and mode_payant():
+            os.environ["GEMINI_PAYANT"] = "1"            # compteur de coût : Gemini au tarif payant
+            log.warning("IA : clé Gemini PAYANTE uniquement (API gratuites en réserve, non utilisées)")
+            pool = KeyPool("gemini", [os.environ["GEMINI_PAYANTE"].strip()],
+                           min_interval=float(os.environ.get("GEMINI_MIN_INTERVAL_PAYANT", "0.5")), persist=False)
+            r = cls(GeminiClient(pool, DEFAULT_MODELS, preferred=[forced] if forced else []), fallbacks=[])
+            r.payant = True
+            return r
+        g = keys_from_env("GEMINI")
         gem = GeminiClient(KeyPool("gemini", g, min_interval=float(os.environ.get("GEMINI_MIN_INTERVAL", "4")), persist=True,
                                    reserve=shared_keys("GEMINI")),
                            DEFAULT_MODELS, preferred=[forced] if forced else []) if g else None
@@ -578,6 +596,16 @@ class LLMRouter:
             fbs.append(c)
         return cls(gem, fallbacks=fbs)
 
+    def _payante(self) -> None:
+        """Clé payante refusée par Google → ce routeur passe sur les clés et relais gratuits pour la suite du run."""
+        if self.payant and self.gemini and getattr(self.gemini.pool, "refusee", False):
+            log.warning("::warning::Clé Gemini PAYANTE refusée par Google → ce run repasse sur les API GRATUITES. "
+                        "Vérifie la facturation ou le secret GEMINI_PAYANTE.")
+            os.environ["GEMINI_PAYANT"] = "0"
+            libre = LLMRouter.from_env(gratuit=True)
+            self.gemini, self.fallbacks, self.payant = libre.gemini, libre.fallbacks, False
+            self.set_deadline(self.deadline)
+
     deadline: float | None = None
     MEDIA_CALL_MAX = 420.0  # secondes max pour analyser UNE vidéo/un audio (toutes tentatives comprises)
     TEXT_CALL_MAX = 150.0
@@ -600,6 +628,7 @@ class LLMRouter:
                       video_clip=None):
         if self.deadline and time.time() > self.deadline:
             raise QuotaExhausted("temps imparti écoulé")
+        self._payante()
         ck = f"{video_url or ''}|{media_key}|{video_clip or ''}\n{prompt}"
         hit = cache.get("llm", ck)
         if hit is not None:
@@ -617,9 +646,15 @@ class LLMRouter:
                 return out
             except QuotaExhausted as e:
                 err = e
+                if self.payant and getattr(self.gemini.pool, "refusee", False):
+                    self._payante()
+                    return self.generate_json(prompt, video_url, inline_media, media_key, video_clip)
                 if not media and self.fallbacks:
                     log.warning("Gemini indisponible (%s) → relais %s", str(e)[:100], self.fallbacks[0].name)
             except LLMError as e:
+                if self.payant and getattr(self.gemini.pool, "refusee", False):
+                    self._payante()
+                    return self.generate_json(prompt, video_url, inline_media, media_key, video_clip)
                 if media:
                     raise
                 err = e
@@ -639,6 +674,7 @@ class LLMRouter:
 
     def read_page(self, prompt: str) -> dict:
         """Gemini ouvre lui-même une page web (outil url_context) : {"text", "meta"}. Gemini seulement (pas de relais)."""
+        self._payante()
         if not self.gemini or not self.gemini.pool.available():
             raise QuotaExhausted("Gemini indisponible")
         ck = f"url_context\n{prompt}"
@@ -653,6 +689,7 @@ class LLMRouter:
 
     def search_web(self, prompt: str) -> dict:
         """Gemini cherche sur le web (outil google_search) : {"text", "grounding"}. Gemini seulement."""
+        self._payante()
         if not self.gemini or not self.gemini.pool.available():
             raise QuotaExhausted("Gemini indisponible")
         ck = f"google_search\n{prompt}"
