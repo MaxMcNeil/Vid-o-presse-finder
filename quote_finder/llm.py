@@ -599,6 +599,12 @@ class LLMRouter:
     def _payante(self) -> None:
         """Clé payante refusée par Google → ce routeur passe sur les clés et relais gratuits pour la suite du run."""
         if self.payant and self.gemini and getattr(self.gemini.pool, "refusee", False):
+            try:
+                if os.environ.get("GITHUB_STEP_SUMMARY"):
+                    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as _f:
+                        _f.write("\n### ⚠️ Clé Gemini PAYANTE refusée par Google : ce lancement a tourné sur les API GRATUITES. Vérifie la facturation (console Google Cloud) ou le secret GEMINI_PAYANTE.\n")
+            except OSError:
+                pass
             log.warning("::warning::Clé Gemini PAYANTE refusée par Google → ce run repasse sur les API GRATUITES. "
                         "Vérifie la facturation ou le secret GEMINI_PAYANTE.")
             os.environ["GEMINI_PAYANT"] = "0"
