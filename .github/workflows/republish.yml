@@ -17,6 +17,10 @@ concurrency:
   group: find-quotes-publish
   cancel-in-progress: false
 
+env:
+  GEMINI_PAYANTE: ${{ secrets.GEMINI_PAYANTE }}   # clé Gemini payante : si présente, seule clé IA utilisée
+  IA_MODE: ${{ vars.IA_MODE }}                      # « gratuit » = ignorer la clé payante
+
 jobs:
   republish:
     runs-on: ubuntu-24.04

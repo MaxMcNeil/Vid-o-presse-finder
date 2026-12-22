@@ -59,6 +59,10 @@ concurrency:
   group: find-quotes${{ github.event_name == 'repository_dispatch' && format('-osint-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
+env:
+  GEMINI_PAYANTE: ${{ secrets.GEMINI_PAYANTE }}   # clé Gemini payante : si présente, seule clé IA utilisée
+  IA_MODE: ${{ vars.IA_MODE }}                      # « gratuit » = ignorer la clé payante
+
 jobs:
   prepare:
     runs-on: ubuntu-24.04
