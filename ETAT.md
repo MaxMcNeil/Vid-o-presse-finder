@@ -1,15 +1,15 @@
 # État du système
 
-_Mis à jour le 23/12/2026 à 10:58 (heure italienne), automatiquement après chaque recherche, Diagnostic ou passage du téléphone._
+_Mis à jour le 23/12/2026 à 17:22 (heure italienne), automatiquement après chaque recherche, Diagnostic ou passage du téléphone._
 
 ## En bref
 
-- 👉 Articles illisibles et aucun lu par Gemini : quota Gemini probablement saturé pendant le lancement → relance plus tard ou le lendemain
+- ✅ Rien ne bloque. Tu peux lancer tes recherches.
 
 ## Clés et quotas
 
 - ✅ **Gemini (IA)** : 11/11 clé(s) utilisable(s)
-- ✅ **YouTube (recherche)** : 8/8 clé(s) utilisable(s) · ≈ 800 recherches restantes aujourd'hui
+- ✅ **YouTube (recherche)** : 8/8 clé(s) utilisable(s) · ≈ 788 recherches restantes aujourd'hui
 - ✅ **Groq (relais IA)** : 1/1 clé(s) utilisable(s)
 - ✅ **The Guardian** : 1/1 clé(s) utilisable(s)
 - ✅ **New York Times** : 1/1 clé(s) utilisable(s)
@@ -17,20 +17,19 @@ _Mis à jour le 23/12/2026 à 10:58 (heure italienne), automatiquement après ch
 
 ## Sous-titres YouTube depuis GitHub
 
-- ℹ️ Pas encore de mesure (elle apparaît après le prochain lancement). Méthodes essayées dans l'ordre : youtube-transcript-api → yt-dlp (avec jeton PO) → yt-dlp autres clients → yt-dlp + cookies (si fournis) → miroirs Invidious ; à défaut Gemini réécoute (±1 s) et le téléphone recale ensuite.
+- ⚠️ Dernier lancement : sous-titres obtenus pour 6 vidéo(s) (Invidious ×6), 2 refusée(s) par toutes les méthodes
+  - Refus de YouTube : youtube-transcript-api ×3, yt-dlp ×3, yt-dlp (autres clients) ×3, Invidious ×2 → rien à faire : la méthode suivante prend le relais, puis Gemini (±1 s) et le téléphone
 
 ## Téléphone (précision des extraits)
 
-- ✅ Dernier passage il y a 0 min (données mobiles) : rien à recaler
+- ✅ Dernier passage il y a 6 h (données mobiles) : rien à recaler
   - Passage automatique : Android toutes les heures environ + à l'ouverture de Termux
-- ✅ Extraits en attente de recalage par le téléphone : 0
+- ⏳ Extraits en attente de recalage par le téléphone : 5
 
 ## Dernier lancement
 
-- ⚠️ Lot **2026-10-26_2220_n24** : 4 recherche(s) réussie(s), 17 extrait(s) vidéo
-  - 1 vidéo(s) non analysée(s) : autre erreur
-  - 2 vidéo(s) non analysée(s) : vidéo trop longue (> 60 min)
-- ⚠️ **Articles** : 14 lu(s) (archive.org ×7, api ×2, direct ×5), 17 illisible(s) : lien Google Actualités non converti ×14, site fermé aux robots, pas d'archive ×3
+- ✅ Lot **2026-12-23_1717_n27** : 1 recherche(s) réussie(s), 8 extrait(s) vidéo
+- ✅ **Articles** : 1 lu(s) (direct (lien retrouvé) ×1)
 
 <!-- workflows:start -->
 ## Workflows

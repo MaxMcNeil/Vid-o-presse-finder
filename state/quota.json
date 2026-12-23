@@ -1,7 +1,7 @@
 {
  "keys": {
   "gemini:0ad101a9a2": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -18,7 +18,7 @@
    "last": "gemini-3-flash-preview: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
   },
   "gemini:6f10d27b24": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -34,7 +34,7 @@
    "last": "gemini-3-flash-preview: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
   },
   "gemini:8c54858ebc": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -51,7 +51,7 @@
    "last": "gemini-3-flash-preview: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
   },
   "gemini:181ad99cca": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -67,7 +67,7 @@
    "last": "gemini-3-flash-preview: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
   },
   "gemini:c7a23ab254": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -83,9 +83,9 @@
    "last": "gemini-3-flash-preview: HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your p"
   },
   "groq:1691e6b64a": {
-   "day": "2026-11-09",
-   "calls": 1,
-   "units": 1,
+   "day": "2026-12-23",
+   "calls": 0,
+   "units": 0,
    "errors": 0,
    "models": {},
    "label": "Groq clé 1",
@@ -94,7 +94,7 @@
    }
   },
   "youtube:ca0e47bd85": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -103,7 +103,7 @@
    "used_models": {}
   },
   "youtube:bcc568c3e7": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -112,7 +112,7 @@
    "used_models": {}
   },
   "youtube:0f238cfda0": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -121,16 +121,16 @@
    "used_models": {}
   },
   "youtube:92aa479928": {
-   "day": "2026-11-09",
-   "calls": 1,
-   "units": 1,
+   "day": "2026-12-23",
+   "calls": 27,
+   "units": 1116,
    "errors": 0,
    "models": {},
    "label": "YouTube clé 1",
    "used_models": {}
   },
   "youtube:a5a9d82454": {
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -140,7 +140,7 @@
   },
   "guardian:271a422abb": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -149,7 +149,7 @@
   },
   "nyt:61294089f2": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -158,7 +158,7 @@
   },
   "gemini:217ed46951": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -173,7 +173,7 @@
   },
   "gemini:753fa4621b": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -188,7 +188,7 @@
   },
   "gemini:20ab11b1f4": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -205,7 +205,7 @@
   },
   "gemini:4621e99464": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -221,7 +221,7 @@
   },
   "gemini:102ba3d9ea": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -237,7 +237,7 @@
   },
   "youtube:bd83e7d545": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -246,7 +246,7 @@
   },
   "youtube:4d2b27d659": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -255,7 +255,7 @@
   },
   "youtube:960f65aa4f": {
    "models": {},
-   "day": "2026-11-09",
+   "day": "2026-12-23",
    "calls": 0,
    "units": 0,
    "errors": 0,
@@ -264,10 +264,10 @@
   },
   "gemini:1a6d63d487": {
    "models": {},
-   "day": "2026-11-09",
-   "calls": 1,
-   "units": 1,
-   "errors": 15,
+   "day": "2026-12-23",
+   "calls": 0,
+   "units": 0,
+   "errors": 0,
    "used_models": {
     "gemini-3.6-flash": 1
    },
@@ -275,5 +275,5 @@
    "last": "gemini-2.5-flash-lite: HTTP 404 {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer"
   }
  },
- "saved": "2026-11-09T10:02:19+00:00"
+ "saved": "2026-12-23T16:22:48+00:00"
 }

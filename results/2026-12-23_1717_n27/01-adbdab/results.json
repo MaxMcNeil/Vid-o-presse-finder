@@ -1,0 +1,451 @@
+{
+ "target": "مشروع تقسيم السعودية",
+ "target_type": "sujet",
+ "claim": "",
+ "speakers": "tous",
+ "authority_level": "toutes",
+ "plan": {
+  "claim_summary": "Analyses géopolitiques, rapports stratégiques ou déclarations officielles concernant les thèses, allégations ou projets présumés de partition ou de démembrement territorial de l'Arabie saoudite.",
+  "term_groups": [
+   [
+    "تقسيم",
+    "التقسيم",
+    "تفتيت",
+    "التفتيت",
+    "تجزيه",
+    "التجزيه",
+    "مخطط تقسيم",
+    "partition",
+    "balkanization",
+    "dismemberment",
+    "breakup",
+    "splitting"
+   ],
+   [
+    "خريطه الشرق الاوسط الجديد",
+    "الشرق الاوسط الجديد",
+    "مشاريع استعماريه",
+    "الخرايط الجديده",
+    "حدود الدم",
+    "blood borders",
+    "redrawing borders",
+    "new middle east map",
+    "peters map",
+    "geopolitical partition"
+   ]
+  ],
+  "target_aliases": [
+   "السعوديه",
+   "المملكه العربيه السعوديه",
+   "المملكه",
+   "بلاد الحرمين",
+   "saudi arabia",
+   "ksa",
+   "kingdom of saudi arabia",
+   "saoudite",
+   "saudi",
+   "مشروع تقسيم السعوديه"
+  ],
+  "youtube_queries": [
+   "مشروع تقسيم السعودية",
+   "وثائقي حدود الدم تقسيم الشرق الأوسط الجزيرة",
+   "مشروع تقسيم السعودية تحليل سياسي العربية",
+   "حقيقة مخطط تقسيم السعودية الشرق الأوسط الجديد",
+   "خريطة رالف بيترز تقسيم السعودية بي بي سي",
+   "Saudi Arabia partition scenario geopolitical analysis",
+   "Redrawing Middle East borders Saudi Arabia Foreign Affairs",
+   "مخططات تفتيت الدول العربية مركز الدراسات"
+  ],
+  "news_queries": [
+   "مشروع تقسيم السعودية",
+   "مشروع تقسيم السعودية دراسة استراتيجية",
+   "حقيقة مخطط تقسيم المملكة العربية السعودية",
+   "خريطة تقسيم الشرق الأوسط السعودية رالف بيترز",
+   "Saudi Arabia balkanization partition analysis",
+   "Middle East redrawn borders Saudi Arabia think tank"
+  ],
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "source": "llm",
+  "diag": {
+   "youtube_keys": 1,
+   "queries_video": 8,
+   "queries_news": 6,
+   "authority": "toutes",
+   "speakers": "tous",
+   "reference_sites": [
+    "spa.gov.sa",
+    "alarabiya.net",
+    "asharq.com",
+    "arabnews.com",
+    "wam.ae",
+    "whitehouse.gov",
+    "reuters.com",
+    "apnews.com"
+   ],
+   "site_articles": 97,
+   "site_articles_by_site": {
+    "spa.gov.sa": 20,
+    "alarabiya.net": 20,
+    "asharq.com": 20,
+    "wam.ae": 17,
+    "reuters.com": 20
+   },
+   "site_pages_probed": 12,
+   "site_videos": 0,
+   "official_channels": {
+    "Al Arabiya العربية": 8,
+    "Asharq News الشرق للأخبار": 5,
+    "Arab News": 0
+   },
+   "videos_candidates": 199,
+   "site_videos_scored": [
+    "Dialogue Hour | From Oslo to Today... Has the \"New Middle Ea (2/10)",
+    "ساعة حوار | مشروع «الشرق الأوسط الجديد» يعود.. من يعيد رسم خ (2/10)",
+    "ساعة حوار | الشرق الأوسط بعد 7 أكتوبر.. من يفرض الخريطة الجد (2/10)",
+    "Dialogue Hour | The New Middle East.. Do Israel and Iran Hav (0/10)",
+    "في الشرق الأوسط.. ترمب: أمر استثنائي قادم يحدث لأول مرة (0/10)",
+    "4 PM | Trump approves a 30-year Saudi nuclear program (0/10)",
+    "السعودية:موقع يرصد وعود المسئوولين عن المشاريع (0/10)",
+    "الأمير محمد بن سلمان يطلق مبادرة الشرق الأوسط الأخضر - أخبار (0/10)"
+   ],
+   "videos_low_authority": 0,
+   "videos_relevant": 16,
+   "videos_by_platform": {
+    "youtube": 8
+   },
+   "articles_candidates": 239,
+   "articles_low_authority": 0,
+   "articles_relevant": 1,
+   "social": {
+    "reddit": "bloqué par Reddit depuis GitHub (HTTP 403, RSS HTTP 404, RSS HTTP 429) : source ignorée",
+    "telegram": "ok : 0 message(s) dans 0 chaîne(s) publique(s) · recherche globale : refusée par Telegram (PremiumAccountRequiredError) : étapes suivantes seulement · chaînes connues : 0 message(s)"
+   },
+   "articles_read_via": {
+    "direct (lien retrouvé)": 1
+   },
+   "timing": {
+    "ia-affiné": 5,
+    "sous-titres": 3
+   },
+   "subtitles": {
+    "ok": {
+     "Invidious": 6
+    },
+    "blocked": {
+     "youtube-transcript-api": 3,
+     "yt-dlp": 3,
+     "yt-dlp (autres clients)": 3,
+     "Invidious": 2
+    },
+    "sans_sous_titres": 0,
+    "échecs": 2
+   },
+   "elapsed_min": 4.0,
+   "youtube_keys_status": "1/1 disponible(s)",
+   "llm_usage": {
+    "gemini": {
+     "clés": "1/1 disponible(s)",
+     "modèles utilisés": {
+      "gemini-3.8-flash": 21
+     }
+    }
+   },
+   "timed_out": false
+  },
+  "target_type": "sujet",
+  "official_speakers": [],
+  "authoritative_sources": [
+   "spa.gov.sa",
+   "alarabiya.net",
+   "asharq.com",
+   "aawsat.com",
+   "reuters.com",
+   "apnews.com",
+   "aljazeera.net",
+   "bbc.com/arabic",
+   "independentarabia.com",
+   "alhurra.com",
+   "france24.com/ar",
+   "foreignaffairs.com",
+   "carnegieendowment.org",
+   "chathamhouse.org"
+  ],
+  "site_query": "مشروع تقسيم السعودية الشرق الأوسط الجديد",
+  "countries": [
+   "SA",
+   "GCC",
+   "US"
+  ],
+  "posts": []
+ },
+ "stats": {
+  "videos_scanned": 8,
+  "articles_scanned": 1
+ },
+ "videos": [
+  {
+   "title": "الغباري يفضح مخطط التقسيم : السعودية 5 دول",
+   "uploaded": "2025-02-16",
+   "platform": "youtube",
+   "video_id": "MM36p6DPKwE",
+   "duration": 162,
+   "channel": "Sada Elbalad - صدى البلد",
+   "url": "https://www.youtube.com/watch?v=MM36p6DPKwE",
+   "method": "gemini-video",
+   "authority": 0.7,
+   "authority_why": "chaîne non répertoriée (5 250 000 abonnés)",
+   "moments": [
+    {
+     "start": "00:35",
+     "end": "00:53",
+     "start_seconds": 35.1,
+     "end_seconds": 53.6,
+     "start_tc": "00:00:35.100",
+     "end_tc": "00:00:53.600",
+     "duration_seconds": 18.5,
+     "timestamp": "00:35",
+     "link": "https://www.youtube.com/watch?v=MM36p6DPKwE&t=35s",
+     "clip_link": "https://www.youtube.com/embed/MM36p6DPKwE?start=35&end=54&autoplay=1",
+     "t": 35.1,
+     "quote": "لكن الغريب هنا انه بيقسم السعودية خمسة بياخد منها جزء في الأردن شوف الأردن وسع بقى قد ايه اسمه الأردن الكبير اهو مدي له حوالي 400 كيلو وعامل دولة إسلامية لا شيعية ولا سنية لإقامة شعائر الحج",
+     "verdict": "literal",
+     "who_says": "other_named",
+     "speaker_name": "محمد الغباري",
+     "confidence": 0.95,
+     "why": "L'invité détaille la carte et le projet allégué de partition de l'Arabie saoudite en plusieurs entités.",
+     "t_end": 53.6,
+     "speaker_role": "expert",
+     "timing": "ia-affiné"
+    },
+    {
+     "start": "01:41",
+     "end": "02:01",
+     "start_seconds": 101.4,
+     "end_seconds": 121.2,
+     "start_tc": "00:01:41.400",
+     "end_tc": "00:02:01.200",
+     "duration_seconds": 19.8,
+     "timestamp": "01:41",
+     "link": "https://www.youtube.com/watch?v=MM36p6DPKwE&t=101s",
+     "clip_link": "https://www.youtube.com/embed/MM36p6DPKwE?start=101&end=122&autoplay=1",
+     "t": 101.4,
+     "quote": "واليمن حياخد نجران تاني يوسع اليمن تحت وياخد الجزء اللي فيه الاقتصاد السعودي كله البترول والكلام ده كله ويضمه على الدولة الشيعية اللي حتعمل فين؟ في العراق ويسيب للسعوديين الأرض الفاضية الصحراء القديمة بتاعتهم",
+     "verdict": "literal",
+     "who_says": "other_named",
+     "speaker_name": "محمد الغباري",
+     "confidence": 0.95,
+     "why": "L'intervenant poursuit la description du plan allégué de démembrement de l'Arabie saoudite et de privation de ses ressources pétrolières.",
+     "t_end": 121.2,
+     "speaker_role": "expert",
+     "timing": "ia-affiné"
+    }
+   ]
+  },
+  {
+   "title": "تقسيم السعودية الي ‏5 دول منفصلة ؟؟",
+   "uploaded": "2026-10-12",
+   "platform": "youtube",
+   "video_id": "VjT7MNBQj8w",
+   "duration": 141,
+   "channel": "Amr Gohar official",
+   "url": "https://www.youtube.com/watch?v=VjT7MNBQj8w",
+   "method": "transcript",
+   "authority": 0.44,
+   "authority_why": "chaîne non répertoriée (13 300 abonnés)",
+   "moments": [
+    {
+     "start": "00:37",
+     "end": "01:13",
+     "start_seconds": 37.04,
+     "end_seconds": 73.16,
+     "start_tc": "00:00:37.040",
+     "end_tc": "00:01:13.160",
+     "duration_seconds": 36.1,
+     "timestamp": "00:37",
+     "link": "https://www.youtube.com/watch?v=VjT7MNBQj8w&t=37s",
+     "clip_link": "https://www.youtube.com/embed/VjT7MNBQj8w?start=37&end=74&autoplay=1",
+     "t": 37.04,
+     "quote": "قناة الجزيرة واخذة من بيقول لك صحفية في صحيفة نيويورك تايمز واسمها روبرت وايت بتقول في مقال إنه رؤية التقسيم ستطول خمس دول حالية في الشرق الأوسط منها المملكة العربية السعودية. طب إيه باقي الدول يا معلمي اللي هيبقى فيها التقسيم؟ شوف يا ريس بيقول لك سوريا والعراق والـ وليبيا واليمن والسعودية.",
+     "verdict": "literal",
+     "who_says": "other_named",
+     "speaker_name": "عمرو جوهر",
+     "confidence": 0.95,
+     "why": "Le vidéaste cite des rapports et articles médiatiques (New York Times, Al Jazeera) évoquant un plan de division territoriale incluant l'Arabie saoudite.",
+     "t_end": 73.16,
+     "speaker_role": "other",
+     "timing": "sous-titres"
+    },
+    {
+     "start": "01:29",
+     "end": "01:51",
+     "start_seconds": 89.04,
+     "end_seconds": 111.52,
+     "start_tc": "00:01:29.040",
+     "end_tc": "00:01:51.520",
+     "duration_seconds": 22.5,
+     "timestamp": "01:29",
+     "link": "https://www.youtube.com/watch?v=VjT7MNBQj8w&t=89s",
+     "clip_link": "https://www.youtube.com/embed/VjT7MNBQj8w?start=89&end=112&autoplay=1",
+     "t": 89.04,
+     "quote": "الجزيرة نشرت حاجة من سنة 2024 بتقول الشرق الأوسط الجديد ملامح مبهمة وحاطة فيها صورة بحط لك أصل البتاع. صورة بنيامين نتنياهو وهو ماسك حاجتين في إيده بتشوفهم دلوقتي منهم الخريطة الجديدة وباين فيها تقسيم السعودية.",
+     "verdict": "literal",
+     "who_says": "other_named",
+     "speaker_name": "عمرو جوهر",
+     "confidence": 0.95,
+     "why": "Le locuteur évoque explicitement une carte montrant la partition territoriale de l'Arabie saoudite.",
+     "t_end": 111.52,
+     "speaker_role": "other",
+     "timing": "sous-titres"
+    },
+    {
+     "start": "01:51",
+     "end": "02:04",
+     "start_seconds": 111.52,
+     "end_seconds": 124.8,
+     "start_tc": "00:01:51.520",
+     "end_tc": "00:02:04.800",
+     "duration_seconds": 13.3,
+     "timestamp": "01:51",
+     "link": "https://www.youtube.com/watch?v=VjT7MNBQj8w&t=111s",
+     "clip_link": "https://www.youtube.com/embed/VjT7MNBQj8w?start=111&end=125&autoplay=1",
+     "t": 111.52,
+     "quote": "طبعًا أنا بقول الكلام ده ليه؟ لأنه بعض النشطاء بيتهموا الإمارات بأنه الإمارات هي اللي وراء تقسيم السعودية. في 2017 كان في تحالف بين الإمارات والسعودية في اليمن.",
+     "verdict": "literal",
+     "who_says": "other_named",
+     "speaker_name": "عمرو جوهر",
+     "confidence": 0.9,
+     "why": "L'auteur rapporte des allégations de militants accusant les Émirats d'être derrière le projet de partition de l'Arabie saoudite.",
+     "t_end": 124.8,
+     "speaker_role": "other",
+     "timing": "sous-titres"
+    }
+   ]
+  },
+  {
+   "title": "حدود الدم.. خطة تقسيم وتقطيع السعودية",
+   "uploaded": "2026-10-27",
+   "platform": "youtube",
+   "video_id": "79_-jl-XFIo",
+   "duration": 184,
+   "channel": "خط البلدة",
+   "url": "https://www.youtube.com/watch?v=79_-jl-XFIo",
+   "method": "gemini-video",
+   "authority": 0.55,
+   "authority_why": "chaîne non répertoriée (91 500 abonnés)",
+   "moments": [
+    {
+     "start": "00:00",
+     "end": "00:27",
+     "start_seconds": 0.0,
+     "end_seconds": 27.6,
+     "start_tc": "00:00:00.000",
+     "end_tc": "00:00:27.600",
+     "duration_seconds": 27.6,
+     "timestamp": "00:00",
+     "link": "https://www.youtube.com/watch?v=79_-jl-XFIo&t=0s",
+     "clip_link": "https://www.youtube.com/embed/79_-jl-XFIo?start=0&end=28&autoplay=1",
+     "t": 0.0,
+     "quote": "حدود الدم ترسم في منطقتنا والسعودية الخاسر الأكبر. في عام 2006 نشرت مجلة القوات المسلحة الأمريكية مقالا بعنوان حدود الدم، كاتبه رالف بيترز عسكري متقاعد في الجيش الأمريكي. المقال رسم خريطة لشرق أوسط جديد، وفي هذه الخريطة السعودية هي الخاسر الأكبر.",
+     "verdict": "reportage",
+     "who_says": "unknown",
+     "speaker_name": "",
+     "confidence": 0.95,
+     "why": "Le narrateur introduit et expose la thèse de la partition/démembrement de l'Arabie saoudite selon l'article 'Blood Borders' de Ralph Peters.",
+     "t_end": 27.6,
+     "speaker_role": "journalist",
+     "timing": "ia-affiné"
+    },
+    {
+     "start": "00:27",
+     "end": "01:00",
+     "start_seconds": 27.6,
+     "end_seconds": 60.75,
+     "start_tc": "00:00:27.600",
+     "end_tc": "00:01:00.750",
+     "duration_seconds": 33.1,
+     "timestamp": "00:27",
+     "link": "https://www.youtube.com/watch?v=79_-jl-XFIo&t=27s",
+     "clip_link": "https://www.youtube.com/embed/79_-jl-XFIo?start=27&end=61&autoplay=1",
+     "t": 27.6,
+     "quote": "فماذا يراد لها؟ أن تقسم وتقطع إلى أجزاء، سواحلها النفطية في الشرق تسلم لدولة جديدة اسمها الدولة الشيعية العربية، تلتف حول الخليج وتضم جنوب العراق، أجزاء من جنوبها تضم إلى اليمن، مكة والمدينة تتحولان إلى دولة إسلامية مقدسة يحكمها مجلس بالتناوب بين المذاهب، بحجة أن آل سعود يعاملونهما كإقطاعية خاصة، وجزء من الشمال للأردن، وما يتبقى كيان مصغر حول الرياض.",
+     "verdict": "reportage",
+     "who_says": "unknown",
+     "speaker_name": "",
+     "confidence": 0.95,
+     "why": "Le narrateur détaille précisément le plan de démembrement territorial projeté pour l'Arabie saoudite.",
+     "t_end": 60.75,
+     "speaker_role": "journalist",
+     "timing": "ia-affiné"
+    },
+    {
+     "start": "01:25",
+     "end": "01:51",
+     "start_seconds": 85.9,
+     "end_seconds": 111.7,
+     "start_tc": "00:01:25.900",
+     "end_tc": "00:01:51.700",
+     "duration_seconds": 25.8,
+     "timestamp": "01:25",
+     "link": "https://www.youtube.com/watch?v=79_-jl-XFIo&t=85s",
+     "clip_link": "https://www.youtube.com/embed/79_-jl-XFIo?start=85&end=112&autoplay=1",
+     "t": 85.9,
+     "quote": "فماذا يفعل صانع القرار؟ عليه أولا أن يتعامل مع هذا التقسيم كسيناريو خطر واقعي لا كنظرية تدرس في الكتب، وأن يضع له خطة ردع وطوارئ حقيقية داخل مؤسسات الدولة، بالتوازي مع إغلاق الملف اليمني بأي شكل، وتأمين الحدود الجنوبية، ودعم دولة يمنية موحدة، والأهم تحصين الجبهة الداخلية.",
+     "verdict": "reportage",
+     "who_says": "unknown",
+     "speaker_name": "",
+     "confidence": 0.9,
+     "why": "Le narrateur analyse les mesures stratégiques que les décideurs saoudiens doivent prendre face aux risques de partition territoriale.",
+     "t_end": 111.7,
+     "speaker_role": "journalist",
+     "timing": "ia-affiné"
+    }
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "title": "نصر الله: تقسيم العراق سيؤدي لتقسيم السعودية",
+   "date": "2017-10-01",
+   "source": "الجزيرة نت",
+   "domain": "aljazeera.net",
+   "url": "https://www.aljazeera.net/news/2017/10/1/نصر-الله-تقسيم-العراق-سيؤدي-لتقسيم-السعودية",
+   "verified_on_full_text": true,
+   "read_via": "direct (lien retrouvé)",
+   "authority": 0.85,
+   "authority_why": "média reconnu",
+   "position": "appui",
+   "passages": [
+    {
+     "t": null,
+     "quote": "قال الأمين العام لحزب الله اللبناني حسن نصر الله إن تقسيم العراق سيؤدي إلى تقسيم السعودية لاسيما \"أنها أكثر دولة مؤهلة للتقسيم\"",
+     "verdict": "literal",
+     "who_says": "reported",
+     "speaker_name": "حسن نصر الله",
+     "confidence": 0.95,
+     "why": "Le texte rapporte explicitement les propos de Hassan Nasrallah affirmant que la division de l'Irak mènera à la partition de l'Arabie saoudite.",
+     "t_end": 30.0,
+     "speaker_role": "politician",
+     "timing": "ia"
+    },
+    {
+     "t": null,
+     "quote": "وأوضح أنه \"ينبغي القول للحكام في السعودية إن تقسيم العراق سيؤدي إلى تقسيم السعودية وهي أكثر دولة مؤهلة للتقسيم، مساحتها واسعة وخيراتها كثيرة. إذا قُسم العراق ستقسم السعودية.. هذا السيف سيصل إلى أعناقكم\".",
+     "verdict": "literal",
+     "who_says": "other_named",
+     "speaker_name": "حسن نصر الله",
+     "confidence": 0.98,
+     "why": "Citation directe de Hassan Nasrallah déclarant que l'Arabie saoudite sera divisée et qu'elle est le pays le plus propice à la partition.",
+     "t_end": 75.0,
+     "speaker_role": "politician",
+     "timing": "ia"
+    }
+   ]
+  }
+ ],
+ "posts": [],
+ "unreadable_articles": [],
+ "unverifiable_videos": []
+}
