@@ -34,12 +34,13 @@ _Mis à jour le 23/12/2026 à 17:22 (heure italienne), automatiquement après ch
 <!-- workflows:start -->
 ## Workflows
 
-_Vérifié le 28/10/2026 à 14:33 (heure italienne), automatiquement à la fin de chacun de tes lancements (aucune exécution planifiée)._
+_Vérifié le 23/12/2026 à 17:26 (heure italienne), automatiquement à la fin de chacun de tes lancements (aucune exécution planifiée)._
 
 ✅ **Tout fonctionne** : aucun workflow en échec.
 
-- ✅ **Diagnostic** : dernier lancement réussi (28/10 à 14:33) · [voir](https://github.com/MaxMcNeil/Vid-o-presse-finder/actions/runs/40695908070)
-- ✅ **Find quotes** : dernier lancement réussi (26/10 à 23:10) · [voir](https://github.com/MaxMcNeil/Vid-o-presse-finder/actions/runs/40403463183)
+- ✅ **diag-lien (essai, jamais sur main)** : dernier lancement réussi (03/12 à 07:09) · [voir](https://github.com/MaxMcNeil/Vid-o-presse-finder/actions/runs/47047866279)
+- ✅ **Diagnostic** : dernier lancement réussi (09/11 à 11:02) · [voir](https://github.com/MaxMcNeil/Vid-o-presse-finder/actions/runs/42597141159)
+- ✅ **Find quotes** : dernier lancement réussi (23/12 à 17:26) · [voir](https://github.com/MaxMcNeil/Vid-o-presse-finder/actions/runs/51379527567)
 - ✅ **Republier un lancement** : dernier lancement réussi (25/10 à 10:27) · [voir](https://github.com/MaxMcNeil/Vid-o-presse-finder/actions/runs/40180725266)
 
 <!-- workflows:end -->
