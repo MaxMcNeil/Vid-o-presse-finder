@@ -1,6 +1,6 @@
 # État du système
 
-_Mis à jour le 23/12/2026 à 17:22 (heure italienne), automatiquement après chaque recherche, Diagnostic ou passage du téléphone._
+_Mis à jour le 23/12/2026 à 19:55 (heure italienne), automatiquement après chaque recherche, Diagnostic ou passage du téléphone._
 
 ## En bref
 
@@ -22,9 +22,9 @@ _Mis à jour le 23/12/2026 à 17:22 (heure italienne), automatiquement après ch
 
 ## Téléphone (précision des extraits)
 
-- ✅ Dernier passage il y a 6 h (données mobiles) : rien à recaler
+- ✅ Dernier passage il y a 0 min (données mobiles) : 3 extrait(s) recalé(s), 0 non retrouvé(s), 2 sans sous-titres
   - Passage automatique : Android toutes les heures environ + à l'ouverture de Termux
-- ⏳ Extraits en attente de recalage par le téléphone : 5
+- ✅ Extraits en attente de recalage par le téléphone : 0
 
 ## Dernier lancement
 

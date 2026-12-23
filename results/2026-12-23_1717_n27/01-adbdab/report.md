@@ -82,3 +82,15 @@ _Analyses géopolitiques, rapports stratégiques ou déclarations officielles co
 - IA gemini : clés 1/1 disponible(s) ; modèles : gemini-3.8-flash ×21
 - État détaillé des clés : `state/QUOTAS.md` à la racine du dépôt
 - Durée : 4.0 min
+
+## Précision (téléphone)
+
+Recalé sur les sous-titres YouTube le 2026-12-23 (±1-2 s) — ces horodatages remplacent ceux ci-dessus :
+
+- [00:00 → 00:30](https://www.youtube.com/embed/79_-jl-XFIo?start=0&end=31&autoplay=1) — حدود الدم.. خطة تقسيم وتقطيع السعودية
+  > حدود الدم ترسم في منطقتنا والسعودية الخاسر الأكبر. في عام 2006 نشرت مجلة القوات المسلحة الأمريكية مقالا بعنوان حدود الدم، كاتبه رالف بيترز عسكري متقاعد في الجيش الأمريكي. المقال رسم خريطة لشرق أوسط جد
+- [00:26 → 01:04](https://www.youtube.com/embed/79_-jl-XFIo?start=26&end=65&autoplay=1) — حدود الدم.. خطة تقسيم وتقطيع السعودية
+  > فماذا يراد لها؟ أن تقسم وتقطع إلى أجزاء، سواحلها النفطية في الشرق تسلم لدولة جديدة اسمها الدولة الشيعية العربية، تلتف حول الخليج وتضم جنوب العراق، أجزاء من جنوبها تضم إلى اليمن، مكة والمدينة تتحولان إ
+- [01:23 → 01:52](https://www.youtube.com/embed/79_-jl-XFIo?start=83&end=113&autoplay=1) — حدود الدم.. خطة تقسيم وتقطيع السعودية
+  > فماذا يفعل صانع القرار؟ عليه أولا أن يتعامل مع هذا التقسيم كسيناريو خطر واقعي لا كنظرية تدرس في الكتب، وأن يضع له خطة ردع وطوارئ حقيقية داخل مؤسسات الدولة، بالتوازي مع إغلاق الملف اليمني بأي شكل، وتأم
+

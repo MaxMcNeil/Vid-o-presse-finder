@@ -1,7 +1,7 @@
 # Lot de recherches — 2026-12-23_1717_n27
 
 1 recherche(s), 8 extrait(s) vidéo au total (`montage.json` / `montage.csv` de ce dossier).
-Précision : 3 extrait(s) calé(s) sur les sous-titres (±1-2 s), 5 affiné(s) par Gemini (±1 s), 0 estimé(s) (±5 s). ⏳ 5 en attente de recalage par le téléphone (`qf precis`).
+Précision : 6 extrait(s) calé(s) sur les sous-titres (±1-2 s), 2 affiné(s) par Gemini (±1 s), 0 estimé(s) (±5 s).
 
 
 | # | Cible | Sujet | Vidéos | Extraits | Articles | Rapport |
@@ -20,9 +20,9 @@ Précision : 3 extrait(s) calé(s) sur les sous-titres (±1-2 s), 5 affiné(s) p
   > الجزيرة نشرت حاجة من سنة 2024 بتقول الشرق الأوسط الجديد ملامح مبهمة وحاطة فيها صورة بحط لك أصل البتاع. صورة بنيامين نتنياهو وهو ماسك حاجتين في إيده بتشوفهم دلوقتي منهم الخريطة الجديدة وباين فيها تقسيم السعودية.
 - [00:01:51 → 00:02:04](https://www.youtube.com/embed/VjT7MNBQj8w?start=111&end=125&autoplay=1) · Amr Gohar official · عمرو جوهر · score 0.58
   > طبعًا أنا بقول الكلام ده ليه؟ لأنه بعض النشطاء بيتهموا الإمارات بأنه الإمارات هي اللي وراء تقسيم السعودية. في 2017 كان في تحالف بين الإمارات والسعودية في اليمن.
-- [00:00:00 → 00:00:27](https://www.youtube.com/embed/79_-jl-XFIo?start=0&end=28&autoplay=1) · خط البلدة · Journaliste · score 0.40
+- [00:00:00 → 00:00:26](https://www.youtube.com/embed/79_-jl-XFIo?start=0&end=27&autoplay=1) · خط البلدة · Journaliste · score 0.40
   > حدود الدم ترسم في منطقتنا والسعودية الخاسر الأكبر. في عام 2006 نشرت مجلة القوات المسلحة الأمريكية مقالا بعنوان حدود الدم، كاتبه رالف بيترز عسكري متقاعد في الجيش الأمريكي. المقال رسم خريطة لشرق أوسط جديد، وفي هذه الخريطة 
-- [00:00:27 → 00:01:00](https://www.youtube.com/embed/79_-jl-XFIo?start=27&end=61&autoplay=1) · خط البلدة · Journaliste · score 0.40
+- [00:00:26 → 00:01:04](https://www.youtube.com/embed/79_-jl-XFIo?start=26&end=65&autoplay=1) · خط البلدة · Journaliste · score 0.40
   > فماذا يراد لها؟ أن تقسم وتقطع إلى أجزاء، سواحلها النفطية في الشرق تسلم لدولة جديدة اسمها الدولة الشيعية العربية، تلتف حول الخليج وتضم جنوب العراق، أجزاء من جنوبها تضم إلى اليمن، مكة والمدينة تتحولان إلى دولة إسلامية مقدس
-- [00:01:25 → 00:01:51](https://www.youtube.com/embed/79_-jl-XFIo?start=85&end=112&autoplay=1) · خط البلدة · Journaliste · score 0.38
+- [00:01:23 → 00:01:52](https://www.youtube.com/embed/79_-jl-XFIo?start=83&end=113&autoplay=1) · خط البلدة · Journaliste · score 0.38
   > فماذا يفعل صانع القرار؟ عليه أولا أن يتعامل مع هذا التقسيم كسيناريو خطر واقعي لا كنظرية تدرس في الكتب، وأن يضع له خطة ردع وطوارئ حقيقية داخل مؤسسات الدولة، بالتوازي مع إغلاق الملف اليمني بأي شكل، وتأمين الحدود الجنوبية، 
