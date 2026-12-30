@@ -1,8 +1,8 @@
 {
- "last_run": 1798539895.3258286,
+ "last_run": 1798630578.3529212,
  "network": "données mobiles",
  "last_result": "rien à recaler",
  "blocked": {},
  "auto": "Android toutes les heures environ + à l'ouverture de Termux",
- "committed_at": 1798539895.3259897
+ "committed_at": 1798630578.3529422
 }
