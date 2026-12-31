@@ -9,7 +9,7 @@ import json
 import os
 import sys
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 # tarifs Gemini payants, $ par million de jetons (ai.google.dev/gemini-api/docs/pricing, 04/12/2026) — sortie = réflexion comprise
 TARIFS = {"gemini-3.5-flash": (1.5, 9.0), "gemini-3-flash": (0.5, 3.0), "gemini-3.1-flash-lite": (0.25, 1.5),
@@ -17,8 +17,26 @@ TARIFS = {"gemini-3.5-flash": (1.5, 9.0), "gemini-3-flash": (0.5, 3.0), "gemini-
           # 25/12/2026 : modèles réellement facturés (relevé Google) — absents avant, ils étaient comptés au tarif 3.5 Flash
           # (9 $ en sortie au lieu de 3,75 $) → coût surestimé. 3.6/3.7/3.8 Flash : 0,75 $ / 3,75 $ (vérifié sur la facture)
           "gemini-3.6-flash": (0.75, 3.75), "gemini-3.7-flash": (0.75, 3.75), "gemini-3.8-flash": (0.75, 3.75),
-          "gemini-3.5-flash-lite": (0.25, 1.5), "gemini-3-pro-image": (2.0, 120.0), "gemini-3.1-flash-image": (0.5, 60.0),
-          "gemini-2.5-flash-image": (0.3, 30.0)}
+          "gemini-3.5-flash-lite": (0.3, 2.5), "gemini-3-pro-image": (2.0, 120.0), "gemini-3.1-flash-image": (0.5, 60.0),
+          "gemini-2.5-flash-image": (0.3, 30.0),
+          # voix (sortie = audio, 25 jetons / s)
+          "gemini-3.8-flash-tts": (0.5, 9.0), "gemini-3.8-flash-lite-tts": (0.5, 6.0)}
+# Fin des prix de lancement (page des prix Google, relevée le 31/12/2026) : ces modèles DOUBLENT le 1er janvier 2027, tout seuls ici aussi.
+# Un run garde le prix du jour où il a tourné (le tableau de bord additionne les coûts enregistrés : décembre n'est pas recalculé).
+HAUSSES = [("2027-01-01", {"gemini-3.6-flash": (1.5, 7.5), "gemini-3.7-flash": (1.5, 7.5), "gemini-3.8-flash": (1.5, 7.5),
+                           "gemini-3.8-flash-tts": (1.0, 18.0), "gemini-3.8-flash-lite-tts": (1.0, 12.0)})]
+
+
+def tarifs(jour=None):
+    """Tarifs en vigueur au jour donné (« 2027-01-01 ») ; par défaut aujourd'hui, à l'heure de facturation de Google (Pacifique)."""
+    jour = jour or (datetime.now(timezone.utc) - timedelta(hours=8)).strftime("%Y-%m-%d")
+    t = dict(TARIFS)
+    for debut, prix in HAUSSES:
+        if jour >= debut:
+            t.update(prix)
+    return t
+
+
 RECHERCHE_GOOGLE = 14.0 / 1000      # $ par recherche Google intégrée (au-delà de 5000 / mois, Gemini 3 payant)
 HOTES = [("generativelanguage.googleapis.com", "Gemini"), ("api.groq.com", "Groq"), ("api.cerebras.ai", "Cerebras"),
          ("integrate.api.nvidia.com", "NVIDIA"), ("api.cohere.ai", "Cohere"), ("kepler.ai.cloud.ovh.net", "OVHcloud"),
@@ -29,11 +47,14 @@ RECHERCHES = [0]
 _verrou = threading.Lock()
 
 
-def _tarif(m):
-    for k in sorted(TARIFS, key=len, reverse=True):
+def _tarif(m, jour=None):
+    t = tarifs(jour)
+    for k in sorted(t, key=len, reverse=True):
         if str(m).startswith(k):
-            return TARIFS[k]
-    return TARIFS["gemini-3.5-flash"]
+            if "tts" in str(m) and "tts" not in k:       # autre voix Gemini : sortie = audio
+                return (1.0, 20.0) if "pro" in str(m) else (0.5, 10.0)
+            return t[k]
+    return (1.0, 20.0) if "tts" in str(m) else t["gemini-3.5-flash"]
 
 
 def noter(fourn, modele, lus, ecrits, recherches=0, pensees=0):
