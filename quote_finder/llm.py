@@ -75,6 +75,9 @@ def _jonction(a: str, b: str) -> str:
     return a + b
 
 
+SANS_FILTRE = [{"category": c, "threshold": "BLOCK_NONE"} for c in ("HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH", "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT")]
+
+
 class LLMError(Exception):
     pass
 
@@ -227,7 +230,7 @@ class GeminiClient:
             if tools and is_text_only(m):
                 self._until[(key, m)] = time.time() + 3600  # Gemma n'a pas les outils (lecture de page)
                 continue
-            body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"temperature": temperature}}
+            body = {"contents": [{"role": "user", "parts": parts}], "safetySettings": SANS_FILTRE, "generationConfig": {"temperature": temperature}}
             if tools:
                 body["tools"] = tools  # ex. [{"url_context": {}}] : Gemini lit lui-même la page (chez Google)
             if m not in self._nojson and not tools:
